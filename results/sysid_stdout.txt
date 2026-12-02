@@ -1,0 +1,12 @@
+trial 0: kp  38.2-> 37.9  kd 0.83->0.79  lat   12->  12 ms  rmse 0.0014 rad
+trial 1: kp  39.9-> 34.6  kd 1.27->1.00  lat   26->  24 ms  rmse 0.0020 rad
+trial 2: kp  17.5-> 17.6  kd 1.42->1.40  lat   22->  24 ms  rmse 0.0016 rad
+trial 3: kp  40.1-> 42.1  kd 0.89->1.00  lat    4->   4 ms  rmse 0.0018 rad
+{
+ "noise_ticks": 1.0,
+ "median_kp_err_pct": 2.862032773106365,
+ "max_kp_err_pct": 13.236193295598705,
+ "median_kd_err_pct": 8.383475281508,
+ "max_kd_err_pct": 21.253136350487804,
+ "max_latency_err_ms": 2.0000000000000018
+}

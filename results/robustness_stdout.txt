@@ -1,0 +1,6 @@
+nominal                       59/60 = 98%  (95% CI 91%-100%)  lifted 100%
+nominal_open_loop             59/60 = 98%  (95% CI 91%-100%)  lifted 100%
+randomized                    55/60 = 92%  (95% CI 82%-96%)  lifted 97%
+randomized_open_loop          58/60 = 97%  (95% CI 89%-99%)  lifted 100%
+randomized_perception_5mm     54/60 = 90%  (95% CI 80%-95%)  lifted 95%
+300 episodes in 1215 s
