@@ -1,0 +1,53 @@
+<!-- Pick-and-place scene for the SO-101. Written for so101-sim2real (MIT).
+     Includes the unmodified Menagerie SO-101 model (Apache-2.0, see LICENSE). -->
+<mujoco model="so101_pick_place">
+  <include file="so101.xml"/>
+
+  <statistic center="0.18 0 0.1" extent="0.45"/>
+
+  <visual>
+    <headlight diffuse="0.6 0.6 0.6" ambient="0.35 0.35 0.35" specular="0 0 0"/>
+    <rgba haze="0.15 0.25 0.35 1"/>
+    <global azimuth="150" elevation="-25" offwidth="1280" offheight="960"/>
+    <quality shadowsize="4096"/>
+  </visual>
+
+  <asset>
+    <texture type="skybox" builtin="gradient" rgb1="0.3 0.5 0.7" rgb2="0 0 0" width="512" height="3072"/>
+    <texture type="2d" name="table" builtin="checker" mark="edge" rgb1="0.82 0.80 0.76" rgb2="0.76 0.74 0.70"
+      markrgb="0.6 0.6 0.6" width="300" height="300"/>
+    <material name="table" texture="table" texuniform="true" texrepeat="8 8" reflectance="0.05"/>
+    <material name="cube" rgba="0.85 0.15 0.15 1"/>
+    <material name="bowl" rgba="0.15 0.35 0.8 1"/>
+  </asset>
+
+  <worldbody>
+    <light pos="0.3 -0.4 1.2" dir="-0.2 0.3 -1" directional="true" castshadow="true"/>
+    <geom name="floor" size="0 0 0.05" type="plane" material="table" condim="3"/>
+
+    <body name="cube" pos="0.22 0.10 0.0125">
+      <freejoint name="cube"/>
+      <geom name="cube" type="box" size="0.0125 0.0125 0.0125" mass="0.03" material="cube"
+        condim="4" friction="1 0.005 0.0005" solref="0.01 1"/>
+    </body>
+
+    <body name="bowl" pos="0.20 -0.12 0">
+      <geom name="bowl_base" type="cylinder" size="0.064 0.002" pos="0 0 0.002" material="bowl"/>
+      <geom name="bowl_wall0" type="box" size="0.006 0.0165 0.018" pos="0.0580 0.0000 0.022" euler="0 0 0.0000" material="bowl"/>
+      <geom name="bowl_wall1" type="box" size="0.006 0.0165 0.018" pos="0.0502 0.0290 0.022" euler="0 0 0.5236" material="bowl"/>
+      <geom name="bowl_wall2" type="box" size="0.006 0.0165 0.018" pos="0.0290 0.0502 0.022" euler="0 0 1.0472" material="bowl"/>
+      <geom name="bowl_wall3" type="box" size="0.006 0.0165 0.018" pos="0.0000 0.0580 0.022" euler="0 0 1.5708" material="bowl"/>
+      <geom name="bowl_wall4" type="box" size="0.006 0.0165 0.018" pos="-0.0290 0.0502 0.022" euler="0 0 2.0944" material="bowl"/>
+      <geom name="bowl_wall5" type="box" size="0.006 0.0165 0.018" pos="-0.0502 0.0290 0.022" euler="0 0 2.6180" material="bowl"/>
+      <geom name="bowl_wall6" type="box" size="0.006 0.0165 0.018" pos="-0.0580 0.0000 0.022" euler="0 0 3.1416" material="bowl"/>
+      <geom name="bowl_wall7" type="box" size="0.006 0.0165 0.018" pos="-0.0502 -0.0290 0.022" euler="0 0 3.6652" material="bowl"/>
+      <geom name="bowl_wall8" type="box" size="0.006 0.0165 0.018" pos="-0.0290 -0.0502 0.022" euler="0 0 4.1888" material="bowl"/>
+      <geom name="bowl_wall9" type="box" size="0.006 0.0165 0.018" pos="-0.0000 -0.0580 0.022" euler="0 0 4.7124" material="bowl"/>
+      <geom name="bowl_wall10" type="box" size="0.006 0.0165 0.018" pos="0.0290 -0.0502 0.022" euler="0 0 5.2360" material="bowl"/>
+      <geom name="bowl_wall11" type="box" size="0.006 0.0165 0.018" pos="0.0502 -0.0290 0.022" euler="0 0 5.7596" material="bowl"/>
+    </body>
+
+    <camera name="showcase" pos="0.62 -0.42 0.38" xyaxes="0.62 0.79 0 -0.38 0.30 0.88" fovy="45"/>
+    <camera name="overhead" pos="0.2 0 0.75" xyaxes="0 -1 0 1 0 0" fovy="50"/>
+  </worldbody>
+</mujoco>
