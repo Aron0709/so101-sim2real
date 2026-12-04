@@ -1,0 +1,56 @@
+50 arms to run (0 already in results/edge_gapnet_v2.jsonl)
+arm 2 done at 36 s
+arm 0 done at 40 s
+arm 1 done at 41 s
+arm 4 done at 66 s
+arm 3 done at 69 s
+arm 5 done at 69 s
+arm 6 done at 90 s
+arm 8 done at 93 s
+arm 7 done at 99 s
+arm 9 done at 118 s
+arm 10 done at 122 s
+arm 11 done at 125 s
+arm 12 done at 148 s
+arm 13 done at 149 s
+arm 14 done at 155 s
+arm 15 done at 169 s
+arm 16 done at 172 s
+arm 17 done at 178 s
+arm 18 done at 194 s
+arm 19 done at 213 s
+arm 20 done at 235 s
+arm 21 done at 281 s
+arm 22 done at 283 s
+arm 23 done at 325 s
+arm 25 done at 355 s
+arm 24 done at 360 s
+arm 26 done at 387 s
+arm 27 done at 393 s
+arm 28 done at 411 s
+arm 29 done at 434 s
+arm 30 done at 447 s
+arm 31 done at 452 s
+arm 32 done at 472 s
+arm 34 done at 486 s
+arm 33 done at 492 s
+arm 35 done at 509 s
+arm 36 done at 534 s
+arm 37 done at 538 s
+arm 38 done at 544 s
+arm 40 done at 572 s
+arm 41 done at 580 s
+arm 39 done at 581 s
+arm 43 done at 615 s
+arm 42 done at 617 s
+arm 44 done at 618 s
+arm 46 done at 651 s
+arm 45 done at 656 s
+arm 47 done at 663 s
+arm 48 done at 693 s
+arm 49 done at 701 s
+50 arms in 701 s; summarising 50 arms
+gapnet                 pick  99/100 (99%, CI 95%-100%)  place  91/100 (91%)  grasp xy err median 3.2 mm p90 7.1
+gapnet+vs              pick  95/100 (95%, CI 89%-98%)  place  90/100 (90%)  grasp xy err median 3.4 mm p90 8.8
+static tip error gapnet          median   5.4 mm  p90  10.9  max  90.7
+calibration: {"offsets_only_abs_err_deg_median_per_joint": [0.7536510126348441, 0.9654640034838678, 0.9852685458773569, 0.3783913280909296, 0.654865281160649], "full_abs_err_deg_median_per_joint": [0.10635448790485436, 0.9836697774192904, 1.1009754055273737, 0.3603620700388147, 0.18559205557782987], "rms_mm_median": [2.8132274448448973, 2.7305206214232434], "seconds_wall_median": 2.06729793548584}

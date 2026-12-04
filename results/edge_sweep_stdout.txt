@@ -1,0 +1,17 @@
+offset 0 deg  play 0 deg  tip err median   4.9 mm p90   7.7  pick  40/40  place  38/40
+offset 0 deg  play 1 deg  tip err median   8.6 mm p90  11.9  pick  40/40  place  35/40
+offset 0 deg  play 2 deg  tip err median  12.4 mm p90  16.2  pick  40/40  place  40/40
+offset 0 deg  play 3 deg  tip err median  15.7 mm p90  20.7  pick  40/40  place  40/40
+offset 1 deg  play 0 deg  tip err median   6.9 mm p90  13.7  pick  40/40  place  39/40
+offset 1 deg  play 1 deg  tip err median   9.7 mm p90  17.5  pick  40/40  place  40/40
+offset 1 deg  play 2 deg  tip err median  13.2 mm p90  21.5  pick  40/40  place  40/40
+offset 1 deg  play 3 deg  tip err median  16.4 mm p90  25.8  pick  39/40  place  38/40
+offset 2 deg  play 0 deg  tip err median  14.6 mm p90  22.3  pick  32/40  place  31/40
+offset 2 deg  play 1 deg  tip err median  13.7 mm p90  26.3  pick  34/40  place  32/40
+offset 2 deg  play 2 deg  tip err median  15.5 mm p90  29.7  pick  36/40  place  35/40
+offset 2 deg  play 3 deg  tip err median  18.2 mm p90  33.9  pick  30/40  place  25/40
+offset 3 deg  play 0 deg  tip err median  22.3 mm p90  31.1  pick  22/40  place  18/40
+offset 3 deg  play 1 deg  tip err median  21.2 mm p90  34.9  pick  19/40  place  15/40
+offset 3 deg  play 2 deg  tip err median  21.0 mm p90  38.4  pick  15/40  place  11/40
+offset 3 deg  play 3 deg  tip err median  22.0 mm p90  42.1  pick  15/40  place  12/40
+320 arm jobs in 1711 s

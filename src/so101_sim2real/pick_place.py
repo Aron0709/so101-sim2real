@@ -76,6 +76,7 @@ class ScriptedPickPlace:
         self.on_tick = on_tick
         self.q_cmd = robot.read_joint_positions()
         self.ik_ok = True
+        self.before_grasp: Callable[[], None] | None = None
 
     # ----------------------------------------------------------- primitives
     def _tick(self) -> None:
@@ -155,6 +156,10 @@ class ScriptedPickPlace:
         q[5] = value
         self.move_joints(q, duration)
 
+    def refine_hover(self, above: NDArray[np.float64], roll: float) -> NDArray[np.float64]:
+        """Return the hover point to descend from. Open-loop policy: unchanged."""
+        return above
+
     # -------------------------------------------------------------- episode
     def run(self, cube_pos: NDArray[np.float64], cube_yaw: float, bowl_pos: NDArray[np.float64]) -> None:
         c = self.cfg
@@ -169,10 +174,16 @@ class ScriptedPickPlace:
         self.set_gripper(c.gripper_open, 0.4)
         self.move_to(above + via, roll, c.gripper_open, c.move_time, strict=False)
         self.move_linear(above, roll, c.gripper_open, 0.4)
+        # Hook for closed-loop refinement of the hover point (e.g. visual servoing).
+        hover = self.refine_hover(above, roll)
+        grasp = grasp + (hover - above)
+        grasp[2] = max(grasp[2], 0.0)
         self.move_linear(grasp, roll, c.gripper_open, c.descend_time)
+        if self.before_grasp is not None:
+            self.before_grasp()
         self.set_gripper(c.gripper_closed, c.grip_time)
         self.hold(0.2)
-        self.move_linear(above, roll, c.gripper_closed, c.descend_time)
+        self.move_linear(hover, roll, c.gripper_closed, c.descend_time)
         self.move_to(over_bowl + via, 0.0, c.gripper_closed, c.move_time, strict=False)
         self.move_linear(over_bowl, 0.0, c.gripper_closed, 0.4)
         self.set_gripper(c.gripper_open, c.grip_time)

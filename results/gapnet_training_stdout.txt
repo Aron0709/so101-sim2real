@@ -1,0 +1,21 @@
+data: 16000 train / 1600 val rows in 0 s
+{'epoch': 25.0, 'train_rmse_mm': 7.806961468895595, 'val_rmse_mm': 6.210786628540332}
+{'epoch': 50.0, 'train_rmse_mm': 7.253097894045077, 'val_rmse_mm': 6.296060957605893}
+{'epoch': 75.0, 'train_rmse_mm': 6.526688466376927, 'val_rmse_mm': 5.947864127602247}
+{'epoch': 100.0, 'train_rmse_mm': 6.199543656507931, 'val_rmse_mm': 6.120988346405026}
+{'epoch': 125.0, 'train_rmse_mm': 5.986948521869046, 'val_rmse_mm': 5.989067634923588}
+{'epoch': 150.0, 'train_rmse_mm': 5.873159978862786, 'val_rmse_mm': 5.903399301805888}
+{
+ "train_arms": 400,
+ "val_arms": 40,
+ "queries_per_arm": 40,
+ "data_reused": true,
+ "train_rows": 16000,
+ "epochs": 150,
+ "weight_decay": 0.001,
+ "val_rmse_mm_no_model": 18.745868433260704,
+ "val_rmse_mm": 5.903399301805888,
+ "train_rmse_mm": 5.873159978862786,
+ "data_seconds": 0.1837911605834961,
+ "train_seconds": 46.15299201011658
+}

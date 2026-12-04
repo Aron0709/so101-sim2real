@@ -73,7 +73,9 @@ class ServoParams:
     deadband_ticks: int = 1
     """Position errors with |e| <= deadband (ticks) produce no P action."""
     backlash: float = np.deg2rad(0.5)
-    """Total gear lash [rad]."""
+    """Total gear lash [rad] (between motor and the encoder-side output shaft)."""
+    horn_play: float = 0.0
+    """Total play between the encoder-side shaft and the link [rad]; invisible to the encoder."""
 
     def as_dict(self) -> dict[str, float]:
         return {k: float(v) for k, v in asdict(self).items()}
@@ -104,7 +106,12 @@ class ServoBank:
         self.tau_max = np.array([p.torque_limit for p in plist])
         self.v_max = np.array([p.max_speed for p in plist])
         self.deadband = np.array([p.deadband_ticks for p in plist], dtype=np.int64)
-        self.half_lash = np.array([p.backlash / 2.0 for p in plist])
+        self.half_lash = np.array([(p.backlash + p.horn_play) / 2.0 for p in plist])
+        # Both lash elements are in series, so they are modelled as one band;
+        # the share that sits after the encoder is unobserved.
+        total = np.array([p.backlash + p.horn_play for p in plist])
+        self.unobserved = np.divide(np.array([p.horn_play for p in plist]), total,
+                                    out=np.zeros(n), where=total > 0)
         # Latency is realised as an integer number of physics steps per joint.
         self.delay_steps = np.array([int(round(p.latency / dt)) for p in plist], dtype=np.int64)
         # Precomputed per-step constants.
@@ -137,6 +144,10 @@ class ServoBank:
                 keep.append((t_cmd, ticks))
         self._pending = keep
 
+    def encoder_angle(self, q: NDArray[np.float64]) -> NDArray[np.float64]:
+        """Output-shaft angle seen by the encoder for link angle ``q`` (unquantised)."""
+        return q + self.unobserved * self.lash
+
     def torque(self, q: NDArray[np.float64], qd: NDArray[np.float64]) -> NDArray[np.float64]:
         """Advance one physics step and return the torque applied to each joint."""
         if self._pending:
@@ -145,8 +156,9 @@ class ServoBank:
         if not self.torque_enabled:
             self.lash[:] = 0.0
             return np.zeros(self.n)
-        # Encoder reading, in ticks (same grid as the goal).
-        enc = np.rint(q * TICKS_PER_RAD) + CENTER_TICK
+        # Encoder reading, in ticks (same grid as the goal). It sits on the
+        # output shaft, i.e. offset from the link by the horn-play share of the lash.
+        enc = np.rint(self.encoder_angle(q) * TICKS_PER_RAD) + CENTER_TICK
         err_ticks = self.goal_ticks - enc
         err_ticks[np.abs(err_ticks) <= self.deadband] = 0.0
         u = self.kp_tick * err_ticks - self.kd * qd

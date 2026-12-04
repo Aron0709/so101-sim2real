@@ -1,0 +1,57 @@
+50 arms to run (0 already in results/edge_vs_v2.jsonl)
+arm 0 done at 62 s
+arm 1 done at 63 s
+arm 3 done at 106 s
+arm 2 done at 113 s
+arm 4 done at 145 s
+arm 5 done at 154 s
+arm 6 done at 184 s
+arm 7 done at 201 s
+arm 8 done at 222 s
+arm 9 done at 248 s
+arm 10 done at 264 s
+arm 11 done at 290 s
+arm 12 done at 316 s
+arm 13 done at 335 s
+arm 14 done at 360 s
+arm 15 done at 374 s
+arm 16 done at 405 s
+arm 17 done at 411 s
+arm 18 done at 444 s
+arm 19 done at 457 s
+arm 20 done at 491 s
+arm 21 done at 502 s
+arm 22 done at 529 s
+arm 23 done at 549 s
+arm 24 done at 571 s
+arm 25 done at 587 s
+arm 26 done at 613 s
+arm 27 done at 624 s
+arm 28 done at 658 s
+arm 29 done at 667 s
+arm 30 done at 706 s
+arm 31 done at 706 s
+arm 32 done at 745 s
+arm 33 done at 754 s
+arm 34 done at 782 s
+arm 35 done at 789 s
+arm 36 done at 822 s
+arm 37 done at 834 s
+arm 38 done at 861 s
+arm 39 done at 873 s
+arm 40 done at 890 s
+arm 41 done at 902 s
+arm 42 done at 923 s
+arm 43 done at 932 s
+arm 44 done at 955 s
+arm 45 done at 968 s
+arm 46 done at 984 s
+arm 47 done at 998 s
+arm 48 done at 1015 s
+arm 49 done at 1033 s
+50 arms in 1033 s; summarising 50 arms
+none+vs                pick 100/100 (100%, CI 96%-100%)  place  98/100 (98%)  grasp xy err median 4.9 mm p90 8.5
+calib_offsets+vs       pick 100/100 (100%, CI 96%-100%)  place  91/100 (91%)  grasp xy err median 5.3 mm p90 6.9
+calib_full+vs          pick 100/100 (100%, CI 96%-100%)  place  92/100 (92%)  grasp xy err median 4.4 mm p90 6.7
+gapnet+vs              pick  89/100 (89%, CI 81%-94%)  place  77/100 (77%)  grasp xy err median 2.8 mm p90 10.4
+calibration: {"offsets_only_abs_err_deg_median_per_joint": [0.7536510126348441, 0.9654640034838678, 0.9852685458773569, 0.3783913280909296, 0.654865281160649], "full_abs_err_deg_median_per_joint": [0.10635448790485436, 0.9836697774192904, 1.1009754055273737, 0.3603620700388147, 0.18559205557782987], "rms_mm_median": [2.8132274448448973, 2.7305206214232434], "seconds_wall_median": 2.2228243350982666}

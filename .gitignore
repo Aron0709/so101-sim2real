@@ -9,3 +9,4 @@ calib.json
 step_logs.json
 *.pyc
 .DS_Store
+data/

@@ -104,7 +104,7 @@ class SimRobot(Robot):
         self._connected = False
 
     def read_joint_positions(self) -> NDArray[np.float64]:
-        return quantize(self.data.qpos[self._qadr])
+        return quantize(self.servos.encoder_angle(self.data.qpos[self._qadr]))
 
     def true_joint_positions(self) -> NDArray[np.float64]:
         """Ground-truth (unquantised) joint angles; sim-only debugging aid."""

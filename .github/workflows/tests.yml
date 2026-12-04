@@ -24,5 +24,8 @@ jobs:
         run: pip install -e ".[dev,hardware]"
       - name: Lint
         run: ruff check src tests scripts
+      - name: Type check (newest Python only; older numpy stubs differ)
+        if: matrix.python-version == '3.12'
+        run: mypy src
       - name: Tests
         run: pytest -q
